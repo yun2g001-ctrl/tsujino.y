@@ -189,6 +189,59 @@ header{
   }
 }
   
+
+/* ===== ARTIST PORTFOLIO MOTION DESIGN ===== */
+:root{--ink:#211a20;--wine:#702b48;--gold:#c6a46a;--cream:#fbf8f3;--muted:#766b70}
+body{overflow-x:hidden;background:#fbf8f3}
+header{backdrop-filter:blur(14px);background:rgba(255,253,248,.88);box-shadow:0 5px 24px rgba(40,25,30,.05)}
+.brand{letter-spacing:.18em}
+nav a{position:relative;padding:5px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--gold);transition:width .35s}
+nav a:hover:after{width:100%}
+.hero{position:relative;isolation:isolate;min-height:650px;gap:4vw;overflow:hidden;background:radial-gradient(circle at 78% 35%,#fff 0,#f4e9df 38%,#e9d8d0 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(180,148,87,.28);border-radius:50%;z-index:-1;animation:orbit 24s linear infinite}
+.hero:before{width:440px;height:440px;right:4%;top:8%}.hero:after{width:560px;height:560px;right:0;top:-1%;animation-direction:reverse;animation-duration:36s}
+.hero-inner{position:relative;z-index:2;animation:heroText 1.1s both}
+.hero h1{letter-spacing:.12em;line-height:1.65}
+.hero .eyebrow{letter-spacing:.35em}
+.hero-art{position:relative;z-index:2;width:min(42%,470px);height:470px;display:flex;align-items:center;justify-content:center}
+.hero-art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 22px 28px rgba(50,30,35,.2));animation:artReveal 1.2s both;transition:opacity .8s,transform 1.2s}
+.hero-art img.changing{opacity:0;transform:translateY(18px) scale(.97)}
+.button{border-radius:2px;letter-spacing:.08em;padding:13px 29px;box-shadow:0 8px 22px rgba(85,35,55,.16)}
+section{padding-top:95px;padding-bottom:95px}
+.section-title{margin-bottom:48px}
+.section-title h2{letter-spacing:.16em;font-size:clamp(25px,3vw,34px)}
+.section-title p{letter-spacing:.32em}
+.section-title:after{content:"";display:block;width:42px;height:1px;background:var(--gold);margin:18px auto 0}
+#art{max-width:1400px}
+.art-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.art-tile{position:relative;background:#fff;padding:13px 13px 22px;border:1px solid #eee5dc;box-shadow:0 10px 30px rgba(45,30,35,.045);overflow:hidden;transform:translateY(35px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,box-shadow .45s}
+.art-tile.visible{transform:translateY(0);opacity:1}
+.art-tile:hover{transform:translateY(-9px);box-shadow:0 22px 45px rgba(45,30,35,.13)}
+.art-tile button{display:block;width:100%;padding:0;border:0;background:#f5f0eb;cursor:zoom-in;overflow:hidden}
+.art-tile img{display:block;width:100%;height:340px;object-fit:contain;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.art-tile:hover img{transform:scale(1.035)}
+.art-caption{text-align:center;padding:16px 5px 0;color:var(--wine);letter-spacing:.12em;font-size:13px}
+.art-caption small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:4px}
+.card,.news-item,.profile,.intro{transition:transform .7s,opacity .7s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#about,#shop,#novel,#exhibition,#links,#contact{scroll-margin-top:90px}
+#news{box-shadow:0 12px 35px rgba(40,25,30,.035)}
+#novel img,#links img{transition:transform .5s,filter .5s;filter:drop-shadow(0 8px 10px rgba(40,25,30,.08))}
+#novel a:hover img,#links a:hover img{transform:translateY(-7px) scale(1.035)}
+footer{letter-spacing:.08em}
+.lightbox{position:fixed;inset:0;background:rgba(17,12,16,.92);display:flex;align-items:center;justify-content:center;padding:5vw;z-index:3000;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox img{max-width:90vw;max-height:86vh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lightbox-close{position:absolute;top:22px;right:28px;color:white;background:none;border:0;font-size:34px;cursor:pointer}
+@keyframes heroText{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes artReveal{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero{min-height:unset;flex-direction:column;align-items:flex-start;padding:65px 7% 45px}.hero-art{width:100%;height:330px;margin:20px auto 0}.hero:before{width:300px;height:300px;right:-10%;top:42%}.hero:after{width:390px;height:390px;right:-18%;top:35%}.art-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.art-tile{padding:8px 8px 15px}.art-tile img{height:250px}}
+@media(max-width:520px){.art-gallery{grid-template-columns:1fr 1fr;gap:12px}.art-tile img{height:190px}.art-caption{font-size:11px}.hero h1{font-size:36px}.hero-art{height:270px}section{padding-top:65px;padding-bottom:65px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
   
 </head>
@@ -214,7 +267,7 @@ header{
       <a class="button" href="#art">作品を見る</a>
     </div>
     
-<img src="./119401.jpg" alt="辻野幸枝の絵画作品" style="width: 320px; max-width: 40%; height: auto; object-fit: contain; margin-left: 30px;">
+<div class="hero-art" aria-label="絵画作品スライドショー"><img id="hero-slide" src="" alt="辻野幸枝の絵画作品"></div>
 
   </div>
 
@@ -268,36 +321,7 @@ header{
   </section>
   <section id="art">
     <div class="section-title"><h2>ARTWORKS</h2><p>絵画作品</p></div>
-    <div class="grid">
-      
-<article class="card">
-  <a href="https://jp.mercari.com/item/m69539090320" target="_blank" rel="noopener noreferrer">
-    <img src="./117394.jpg" alt="青薔薇" style="width:100%;height:190px;object-fit:contain;">
-  </a>
-  <h3>薔薇</h3>
-  <p>24K純金箔や最高級プラチナ箔を使用した薔薇の美しさを描いた作品。</p>
-  <a href="#contact">作品について問い合わせる →</a>
-</article>
-      
-<article class="card">
-  <a href="https://jp.mercari.com/item/m13746195189" target="_blank" rel="noopener noreferrer">
-    <img src="./img20250309_12072900.jpg" alt="夜景の富士山" style="width:100%;height:190px;object-fit:contain;">
-  </a>
-  <h3>富士山</h3>
-  <p>夜景や桜と富士山等を描いた作品。</p>
-  <a href="#contact">作品について問い合わせる →</a>
-</article>
-      
-<article class="card">
-  <a href="https://jp.mercari.com/item/m49178713880" target="_blank" rel="noopener noreferrer">
-    <img src="./img20250219_17302767.jpg" alt="白雪姫の美人画" style="width:100%;height:190px;object-fit:contain;">
-  </a>
-  <h3>美人画</h3>
-  <p>白雪姫や小野小町等をモチーフにした美人画。</p>
-  <a href="#contact">作品について問い合わせる →</a>
-</article>
-    
-    </div>
+    <div class="art-gallery" id="art-gallery"></div>
     <p class="note"></p>
   </section>
   
@@ -636,5 +660,72 @@ header{
   <p>作品の無断転載・無断使用はご遠慮ください。</p>
   <p>© 辻野幸枝</p>
 </footer>
+
+<div class="lightbox" id="art-lightbox" aria-modal="true" role="dialog" aria-label="作品拡大表示">
+  <button class="lightbox-close" id="lightbox-close" aria-label="閉じる">×</button>
+  <img id="lightbox-image" src="" alt="拡大した絵画作品">
+</div>
+<script>
+// ===== 画像ファイル名の設定 =====
+// ここにGitHubの img フォルダへアップロードした画像の「ファイル名」だけを入れてください。
+// 例："青薔薇.jpg"  ※「./img/」は自動で付くので入力不要です。
+const artworkFiles = [
+
+akabara.jpg
+aobara.jpg
+
+];
+
+// トップのスライドショーと作品一覧を自動作成
+const imagePath = name => './img/' + name;
+const usableFiles = artworkFiles.filter(name => name && !name.includes('ここに'));
+const heroImage = document.getElementById('hero-slide');
+let heroIndex = 0;
+function showHeroImage(){
+  if(!heroImage || usableFiles.length === 0) return;
+  heroImage.classList.add('changing');
+  setTimeout(() => {
+    heroImage.src = imagePath(usableFiles[heroIndex % usableFiles.length]);
+    heroImage.onload = () => heroImage.classList.remove('changing');
+    heroImage.onerror = () => heroImage.classList.remove('changing');
+    heroIndex++;
+  }, 450);
+}
+if(usableFiles.length){showHeroImage(); if(usableFiles.length > 1) setInterval(showHeroImage, 5000);}
+
+const gallery = document.getElementById('art-gallery');
+const lightbox = document.getElementById('art-lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+if(gallery){
+  usableFiles.forEach((file,index)=>{
+    const tile=document.createElement('article'); tile.className='art-tile';
+    const button=document.createElement('button'); button.type='button'; button.setAttribute('aria-label',`作品${index+1}を拡大`);
+    const img=document.createElement('img'); img.src=imagePath(file); img.alt=`辻野幸枝 絵画作品 ${index+1}`; img.loading='lazy';
+    img.onerror=()=>{tile.remove();};
+    button.appendChild(img);
+    button.addEventListener('click',()=>{lightboxImage.src=imagePath(file); lightbox.classList.add('open'); document.body.style.overflow='hidden';});
+    const caption=document.createElement('div'); caption.className='art-caption'; caption.textContent=`ARTWORK ${String(index+1).padStart(2,'0')}`;
+    const small=document.createElement('small'); small.textContent='YUKIE TSUJINO'; caption.appendChild(small);
+    tile.append(button,caption); gallery.appendChild(tile);
+  });
+}
+function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('lightbox-close')?.addEventListener('click',closeLightbox);
+lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+
+// スクロールでふわっと登場
+const revealTargets=document.querySelectorAll('main section, .card, .profile, .news-item, #novel .intro, #links > p');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+},{threshold:0.12});
+revealTargets.forEach(el=>observer.observe(el));
+const artObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');artObserver.unobserve(entry.target);}});
+},{threshold:0.08});
+if(gallery){gallery.querySelectorAll('.art-tile').forEach(tile=>artObserver.observe(tile));}
+</script>
+
 </body>
 </html>
