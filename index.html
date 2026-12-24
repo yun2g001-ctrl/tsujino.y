@@ -86,7 +86,7 @@
 
     #art{max-width:1400px}
     .art-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
-    .art-tile{position:relative;background:#fff;padding:13px 13px 22px;border:1px solid #eee5dc;box-shadow:0 10px 30px rgba(45,30,35,.045);overflow:hidden;transform:translateY(35px);opacity:0;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s,box-shadow .45s}
+    .art-tile{position:relative;background:#fff;padding:13px 13px 22px;border:1px solid #eee5dc;box-shadow:0 10px 30px rgba(45,30,35,.045);overflow:hidden;transform:translateY(16px);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .6s,box-shadow .45s}
     .art-tile.visible{transform:translateY(0);opacity:1}
     .art-tile:hover{transform:translateY(-9px);box-shadow:0 22px 45px rgba(45,30,35,.13)}
     .art-tile button{display:block;width:100%;padding:0;border:0;background:#f5f0eb;cursor:zoom-in;overflow:hidden}
@@ -341,7 +341,7 @@ const artworkFiles = [
   "kosumosu.png"
 ];
 
-const imagePath = name => './' + name;
+const imagePath = name => './' + encodeURI(name);
 const usableFiles = artworkFiles.filter(name => name && !name.includes('ここに'));
 
 // トップの右→左スライドショー（一時停止・ドット・現在位置）
@@ -487,7 +487,6 @@ if (wideGallery) {
     const img = document.createElement('img');
     img.src = imagePath(file);
     img.alt = `辻野幸枝 横長絵画作品 ${index + 1}`;
-    img.loading = 'lazy';
     img.onerror = () => { tile.remove(); };
     button.appendChild(img);
     button.addEventListener('click', () => {
@@ -518,7 +517,6 @@ if (gallery) {
     const img = document.createElement('img');
     img.src = imagePath(file);
     img.alt = `辻野幸枝 絵画作品 ${index + 1}`;
-    img.loading = 'lazy';
     img.onerror = () => { tile.remove(); };
     button.appendChild(img);
     button.addEventListener('click', () => {
@@ -542,17 +540,55 @@ document.getElementById('lightbox-close')?.addEventListener('click', closeLightb
 lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-const revealTargets = document.querySelectorAll('main section, .card, .profile, .news-item, #novel .intro, #links > p');
+const revealTargets = document.querySelectorAll('main section:not(#art), .card, .profile, .news-item, #novel .intro, #links > p');
 revealTargets.forEach(el => el.classList.add('reveal'));
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-}, { threshold: 0.12 });
-revealTargets.forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+  revealTargets.forEach(el => observer.observe(el));
 
-const artObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); artObserver.unobserve(entry.target); } });
-}, { threshold: 0.08 });
-if (gallery) { gallery.querySelectorAll('.art-tile').forEach(tile => artObserver.observe(tile)); }
+  const artObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        artObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.01, rootMargin: '120px 0px' });
+  if (gallery) {
+    gallery.querySelectorAll('.art-tile').forEach(tile => artObserver.observe(tile));
+  }
+} else {
+  revealTargets.forEach(el => el.classList.add('visible'));
+  if (gallery) {
+    gallery.querySelectorAll('.art-tile').forEach(tile => tile.classList.add('visible'));
+  }
+}
+
+// スクロール時の保険：アンカー移動や高速スクロールで見逃されたタイルを表示
+function revealArtTilesNearViewport() {
+  if (!gallery) return;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  gallery.querySelectorAll('.art-tile:not(.visible)').forEach(tile => {
+    const rect = tile.getBoundingClientRect();
+    if (rect.top < vh + 180 && rect.bottom > -180) {
+      tile.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', revealArtTilesNearViewport, { passive: true });
+window.addEventListener('resize', revealArtTilesNearViewport);
+window.addEventListener('load', () => {
+  revealArtTilesNearViewport();
+  // 念のため一定時間後に画面付近・未表示のものを救済
+  setTimeout(revealArtTilesNearViewport, 400);
+});
 </script>
 </body>
 </html>
