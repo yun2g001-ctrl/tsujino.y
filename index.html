@@ -149,7 +149,7 @@
       <a class="button" href="#art">作品を見る</a>
     </div>
     <div class="hero-art" aria-label="絵画作品スライドショー">
-      <img id="hero-slide" src="./img/akabara.jpg" alt="辻野幸枝の絵画作品">
+      <img id="hero-slide" src="./akabara.jpg" alt="辻野幸枝の絵画作品">
     </div>
   </div>
 
@@ -179,19 +179,19 @@
 
     <!-- 動画（GIF）表示 -->
     <div class="movie-showcase">
-      <img src="./img/douga.gif" alt="絵画教室・制作風景アニメーション">
+      <img src="./douga.gif" alt="絵画教室・制作風景アニメーション">
     </div>
 
     <!-- 左に固定絵画・右に2枚のステップスライド -->
     <div class="vv-split">
       <div class="vv-fixed">
-        <img src="./img/akabara.jpg" alt="固定絵画：赤薔薇">
+        <img src="./akabara.jpg" alt="固定絵画：赤薔薇">
       </div>
       <div class="vv-slider">
         <div class="vv-track">
-          <div class="vv-card"><img src="./img/aobara.jpg" alt="スライド1：青薔薇"></div>
-          <div class="vv-card"><img src="./img/akabara.jpg" alt="スライド2：赤薔薇"></div>
-          <div class="vv-card"><img src="./img/aobara.jpg" alt="スライド1：青薔薇"></div>
+          <div class="vv-card"><img src="./aobara.jpg" alt="スライド1：青薔薇"></div>
+          <div class="vv-card"><img src="./akabara.jpg" alt="スライド2：赤薔薇"></div>
+          <div class="vv-card"><img src="./aobara.jpg" alt="スライド1：青薔薇"></div>
         </div>
       </div>
     </div>
@@ -306,7 +306,7 @@ const artworkFiles = [
   "aobara.jpg"
 ];
 
-const imagePath = name => './img/' + name;
+const imagePath = name => './' + name;
 const usableFiles = artworkFiles.filter(name => name && !name.includes('ここに'));
 const heroImage = document.getElementById('hero-slide');
 let heroIndex = 0;
