@@ -52,6 +52,14 @@
     .movie-showcase{max-width:920px;margin:0 auto 48px;text-align:center}
     .movie-showcase img,.movie-showcase video{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:10px;border:1px solid #e6dccb;box-shadow:0 12px 30px rgba(48,37,31,.12)}
 
+    /* 横長4枚の静止画ギャラリー（2×2） */
+    .wide-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1040px;margin:0 auto 56px}
+    .wide-tile{background:#fff;padding:12px 12px 18px;border:1px solid #eee5dc;box-shadow:0 10px 26px rgba(45,30,35,.05);transition:transform .4s ease,box-shadow .4s ease}
+    .wide-tile:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(45,30,35,.12)}
+    .wide-tile button{display:block;width:100%;padding:0;border:0;background:#f5f0eb;cursor:zoom-in;overflow:hidden}
+    .wide-tile img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+    .wide-tile:hover img{transform:scale(1.03)}
+
     section{padding:88px 8%;max-width:1200px;margin:auto}
     .section-title{text-align:center;margin-bottom:44px}
     .section-title h2{font-size:clamp(25px,3vw,34px);font-weight:normal;letter-spacing:.16em;margin:0}
@@ -108,6 +116,7 @@
       nav{gap:12px}
       .hero{min-height:unset;flex-direction:column;align-items:flex-start;padding:60px 7% 45px}
       .hero-art{width:100%;height:310px}
+      .wide-gallery{grid-template-columns:1fr;gap:18px}
       .art-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
       .art-tile img{height:240px}
       section{padding:64px 6%}
@@ -171,6 +180,10 @@
       <img src="./douga.gif" alt="絵画教室・制作風景アニメーション">
     </div>
 
+    <!-- 横長4枚の静止画ギャラリー -->
+    <div class="wide-gallery" id="wide-gallery"></div>
+
+    <!-- 通常の絵画作品ギャラリー -->
     <div class="art-gallery" id="art-gallery"></div>
     <p class="note"></p>
   </section>
@@ -276,6 +289,15 @@
 </div>
 
 <script>
+// 横長4枚の画像（動画のすぐ下に 2×2 の静止画で表示）
+const wideArtworkFiles = [
+  "sakura huji.png",
+  "akahuji.jpg",
+  "yotto.png",
+  "itigo.png"
+];
+
+// トップのスライドショー＆通常ギャラリー用の画像（25枚届いたらここに追加）
 const artworkFiles = [
   "akabara.jpg",
   "aobara.jpg"
@@ -284,7 +306,7 @@ const artworkFiles = [
 const imagePath = name => './' + name;
 const usableFiles = artworkFiles.filter(name => name && !name.includes('ここに'));
 
-// トップの右→左スライドショー（25枚でもループ対応）
+// トップの右→左スライドショー
 const heroTrack = document.getElementById('hero-track');
 let heroIndex = 0;
 
@@ -318,9 +340,42 @@ if (heroTrack && usableFiles.length) {
   }
 }
 
-const gallery = document.getElementById('art-gallery');
 const lightbox = document.getElementById('art-lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
+
+// 横長4枚の静止画ギャラリー生成
+const wideGallery = document.getElementById('wide-gallery');
+if (wideGallery) {
+  wideArtworkFiles.forEach((file, index) => {
+    const tile = document.createElement('article');
+    tile.className = 'wide-tile';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `横長作品${index + 1}を拡大`);
+    const img = document.createElement('img');
+    img.src = imagePath(file);
+    img.alt = `辻野幸枝 横長絵画作品 ${index + 1}`;
+    img.loading = 'lazy';
+    img.onerror = () => { tile.remove(); };
+    button.appendChild(img);
+    button.addEventListener('click', () => {
+      lightboxImage.src = imagePath(file);
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    const caption = document.createElement('div');
+    caption.className = 'art-caption';
+    caption.textContent = `FEATURED ${String(index + 1).padStart(2, '0')}`;
+    const small = document.createElement('small');
+    small.textContent = 'YUKIE TSUJINO';
+    caption.appendChild(small);
+    tile.append(button, caption);
+    wideGallery.appendChild(tile);
+  });
+}
+
+// 通常の絵画作品ギャラリー生成
+const gallery = document.getElementById('art-gallery');
 if (gallery) {
   usableFiles.forEach((file, index) => {
     const tile = document.createElement('article');
