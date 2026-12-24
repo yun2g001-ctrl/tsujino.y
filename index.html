@@ -42,22 +42,11 @@
     .button{display:inline-block;margin-top:18px;padding:13px 29px;background:var(--wine);color:#fff;text-decoration:none;font-size:14px;border-radius:2px;letter-spacing:.08em;box-shadow:0 8px 22px rgba(85,35,55,.16);transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease}
     .button:hover{transform:scale(1.04);opacity:.88;box-shadow:0 10px 22px rgba(48,37,31,.2)}
 
-    .hero-art{position:relative;z-index:2;width:min(40%,430px);height:430px;display:flex;align-items:center;justify-content:center}
-    .hero-art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 22px 28px rgba(50,30,35,.2));animation:artReveal 1.2s both;transition:opacity .6s,transform .8s}
-    .hero-art img.changing{opacity:0;transform:translateY(14px) scale(.97)}
-
-    /* 応用：左に固定絵画、右に2枚がスッスッと切り替わるステップスライド */
-    .vv-split{display:flex;justify-content:center;align-items:center;gap:24px;max-width:920px;margin:0 auto 40px;padding:0 16px;flex-wrap:wrap}
-    .vv-fixed,.vv-slider{flex:1 1 320px;max-width:420px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid #e8dfd2;box-shadow:0 10px 26px rgba(45,30,35,.06)}
-    .vv-fixed img{display:block;width:100%;height:280px;object-fit:cover}
-    .vv-track{display:flex;width:300%;animation:vvStepSlide 4.5s ease-in-out infinite}
-    .vv-card{width:33.3333%;flex-shrink:0}
-    .vv-card img{display:block;width:100%;height:280px;object-fit:cover}
-    @keyframes vvStepSlide{
-      0%,30%{transform:translateX(0)}
-      45%,75%{transform:translateX(-33.3333%)}
-      90%,100%{transform:translateX(-66.6666%)}
-    }
+    /* 右から左へスライドするヒーロー作品枠 */
+    .hero-art{position:relative;z-index:2;width:min(42%,450px);height:430px;overflow:hidden;border-radius:10px;background:rgba(255,253,248,.65);border:1px solid #e8dfd2;box-shadow:0 20px 36px rgba(50,30,35,.16);animation:artReveal 1.2s both}
+    .hero-track{display:flex;height:100%;transition:transform .9s cubic-bezier(.22,.75,.2,1);will-change:transform}
+    .hero-slide-item{flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:14px}
+    .hero-slide-item img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(50,30,35,.18))}
 
     /* 動画（GIF / MP4）表示エリア */
     .movie-showcase{max-width:920px;margin:0 auto 48px;text-align:center}
@@ -149,7 +138,7 @@
       <a class="button" href="#art">作品を見る</a>
     </div>
     <div class="hero-art" aria-label="絵画作品スライドショー">
-      <img id="hero-slide" src="./akabara.jpg" alt="辻野幸枝の絵画作品">
+      <div class="hero-track" id="hero-track"></div>
     </div>
   </div>
 
@@ -180,20 +169,6 @@
     <!-- 動画（GIF）表示 -->
     <div class="movie-showcase">
       <img src="./douga.gif" alt="絵画教室・制作風景アニメーション">
-    </div>
-
-    <!-- 左に固定絵画・右に2枚のステップスライド -->
-    <div class="vv-split">
-      <div class="vv-fixed">
-        <img src="./akabara.jpg" alt="固定絵画：赤薔薇">
-      </div>
-      <div class="vv-slider">
-        <div class="vv-track">
-          <div class="vv-card"><img src="./aobara.jpg" alt="スライド1：青薔薇"></div>
-          <div class="vv-card"><img src="./akabara.jpg" alt="スライド2：赤薔薇"></div>
-          <div class="vv-card"><img src="./aobara.jpg" alt="スライド1：青薔薇"></div>
-        </div>
-      </div>
     </div>
 
     <div class="art-gallery" id="art-gallery"></div>
@@ -308,72 +283,89 @@ const artworkFiles = [
 
 const imagePath = name => './' + name;
 const usableFiles = artworkFiles.filter(name => name && !name.includes('ここに'));
-const heroImage = document.getElementById('hero-slide');
+
+// トップの右→左スライドショー（25枚でもループ対応）
+const heroTrack = document.getElementById('hero-track');
 let heroIndex = 0;
 
-function showHeroImage(){
-  if(!heroImage || usableFiles.length === 0) return;
-  heroImage.classList.add('changing');
-  setTimeout(() => {
-    heroImage.src = imagePath(usableFiles[heroIndex % usableFiles.length]);
-    heroImage.onload = () => heroImage.classList.remove('changing');
-    heroImage.onerror = () => heroImage.classList.remove('changing');
-    heroIndex++;
-  }, 350);
-}
-if(usableFiles.length){
-  showHeroImage();
-  if(usableFiles.length > 1) setInterval(showHeroImage, 4000);
+if (heroTrack && usableFiles.length) {
+  const slideFiles = usableFiles.length > 1 ? [...usableFiles, usableFiles[0]] : usableFiles;
+  slideFiles.forEach((file, index) => {
+    const item = document.createElement('div');
+    item.className = 'hero-slide-item';
+    const img = document.createElement('img');
+    img.src = imagePath(file);
+    img.alt = `辻野幸枝の絵画作品 ${index + 1}`;
+    img.onerror = () => item.remove();
+    item.appendChild(img);
+    heroTrack.appendChild(item);
+  });
+
+  if (usableFiles.length > 1) {
+    setInterval(() => {
+      heroIndex++;
+      heroTrack.style.transition = 'transform .9s cubic-bezier(.22,.75,.2,1)';
+      heroTrack.style.transform = `translateX(-${heroIndex * 100}%)`;
+
+      if (heroIndex === usableFiles.length) {
+        setTimeout(() => {
+          heroTrack.style.transition = 'none';
+          heroIndex = 0;
+          heroTrack.style.transform = 'translateX(0%)';
+        }, 950);
+      }
+    }, 3800);
+  }
 }
 
 const gallery = document.getElementById('art-gallery');
 const lightbox = document.getElementById('art-lightbox');
 const lightboxImage = document.getElementById('lightbox-image');
-if(gallery){
-  usableFiles.forEach((file,index)=>{
-    const tile=document.createElement('article');
-    tile.className='art-tile';
-    const button=document.createElement('button');
-    button.type='button';
-    button.setAttribute('aria-label',`作品${index+1}を拡大`);
-    const img=document.createElement('img');
-    img.src=imagePath(file);
-    img.alt=`辻野幸枝 絵画作品 ${index+1}`;
-    img.loading='lazy';
-    img.onerror=()=>{tile.remove();};
+if (gallery) {
+  usableFiles.forEach((file, index) => {
+    const tile = document.createElement('article');
+    tile.className = 'art-tile';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `作品${index + 1}を拡大`);
+    const img = document.createElement('img');
+    img.src = imagePath(file);
+    img.alt = `辻野幸枝 絵画作品 ${index + 1}`;
+    img.loading = 'lazy';
+    img.onerror = () => { tile.remove(); };
     button.appendChild(img);
-    button.addEventListener('click',()=>{
-      lightboxImage.src=imagePath(file);
+    button.addEventListener('click', () => {
+      lightboxImage.src = imagePath(file);
       lightbox.classList.add('open');
-      document.body.style.overflow='hidden';
+      document.body.style.overflow = 'hidden';
     });
-    const caption=document.createElement('div');
-    caption.className='art-caption';
-    caption.textContent=`ARTWORK ${String(index+1).padStart(2,'0')}`;
-    const small=document.createElement('small');
-    small.textContent='YUKIE TSUJINO';
+    const caption = document.createElement('div');
+    caption.className = 'art-caption';
+    caption.textContent = `ARTWORK ${String(index + 1).padStart(2, '0')}`;
+    const small = document.createElement('small');
+    small.textContent = 'YUKIE TSUJINO';
     caption.appendChild(small);
-    tile.append(button,caption);
+    tile.append(button, caption);
     gallery.appendChild(tile);
   });
 }
 
-function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';}
-document.getElementById('lightbox-close')?.addEventListener('click',closeLightbox);
-lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+function closeLightbox() { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-const revealTargets=document.querySelectorAll('main section, .card, .profile, .news-item, #novel .intro, #links > p');
-revealTargets.forEach(el=>el.classList.add('reveal'));
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
-},{threshold:0.12});
-revealTargets.forEach(el=>observer.observe(el));
+const revealTargets = document.querySelectorAll('main section, .card, .profile, .news-item, #novel .intro, #links > p');
+revealTargets.forEach(el => el.classList.add('reveal'));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+}, { threshold: 0.12 });
+revealTargets.forEach(el => observer.observe(el));
 
-const artObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');artObserver.unobserve(entry.target);}});
-},{threshold:0.08});
-if(gallery){gallery.querySelectorAll('.art-tile').forEach(tile=>artObserver.observe(tile));}
+const artObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); artObserver.unobserve(entry.target); } });
+}, { threshold: 0.08 });
+if (gallery) { gallery.querySelectorAll('.art-tile').forEach(tile => artObserver.observe(tile)); }
 </script>
 </body>
 </html>
