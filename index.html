@@ -42,7 +42,7 @@
       z-index:-2;
       pointer-events:none;
       background:url('./atelier.jpeg') center/cover no-repeat;
-      opacity:.11;
+      opacity:.22;
       filter:sepia(12%);
     }
     a{color:inherit}
@@ -58,7 +58,7 @@
       gap:20px;
       border-bottom:1px solid #e6dccb;
       backdrop-filter:blur(14px);
-      background:rgba(255,253,248,.9);
+      background:rgba(255,253,248,.92);
       box-shadow:0 5px 24px rgba(40,25,30,.05);
     }
     .brand{flex-shrink:0;font-size:24px;letter-spacing:.18em;font-weight:bold;color:var(--wine)}
@@ -145,7 +145,7 @@
     .movie-showcase img,.movie-showcase video{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:10px;border:1px solid #e6dccb;box-shadow:0 12px 30px rgba(48,37,31,.12)}
 
     .wide-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:1040px;margin:0 auto 56px}
-    .wide-tile{background:rgba(255,255,255,.94);padding:12px 12px 18px;border:1px solid #eee5dc;box-shadow:0 10px 26px rgba(45,30,35,.05);transition:transform .4s ease,box-shadow .4s ease}
+    .wide-tile{background:rgba(255,255,255,.95);padding:12px 12px 18px;border:1px solid #eee5dc;box-shadow:0 10px 26px rgba(45,30,35,.05);transition:transform .4s ease,box-shadow .4s ease}
     .wide-tile:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(45,30,35,.12)}
     .wide-tile button{display:block;width:100%;padding:0;border:0;background:#f5f0eb;cursor:zoom-in;overflow:hidden}
     .wide-tile img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -158,7 +158,7 @@
     .section-title:after{content:"";display:block;width:42px;height:1px;background:var(--gold);margin:18px auto 0}
     .intro{max-width:760px;margin:auto;text-align:center}
 
-    #news{background:rgba(255,253,248,.9);backdrop-filter:blur(3px);padding:56px 8%;box-shadow:0 12px 35px rgba(40,25,30,.035)}
+    #news{background:rgba(255,253,248,.92);backdrop-filter:blur(3px);padding:56px 8%;box-shadow:0 12px 35px rgba(40,25,30,.035)}
     .news-box{max-width:900px;margin:0 auto;border-top:1px solid #e6dccb}
     .news-item{padding:20px 10px;border-bottom:1px solid #e6dccb}
     .news-date{display:block;font-size:12px;color:var(--gold);letter-spacing:.08em;margin-bottom:5px}
@@ -177,7 +177,7 @@
     .profile-award{
       margin-top:14px;
       padding:10px 14px;
-      background:rgba(255,253,248,.88);
+      background:rgba(255,253,248,.92);
       border-left:3px solid var(--wine);
       font-size:13px;
       color:var(--ink);
@@ -187,11 +187,12 @@
     /* 背景2：ARTWORKSセクション（gazai.jpeg） */
     #art{
       position:relative;
+      isolation:isolate;
       max-width:1400px;
       margin:40px auto;
       padding:88px 6%;
       border-radius:12px;
-      background:rgba(255,253,248,.88);
+      background:rgba(255,253,248,.76);
       box-shadow:0 10px 35px rgba(40,25,30,.035);
       overflow:hidden;
     }
@@ -202,12 +203,12 @@
       z-index:-1;
       pointer-events:none;
       background:url('./gazai.jpeg') center/cover no-repeat;
-      opacity:.14;
+      opacity:.28;
     }
     .art-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
     .art-tile{
       position:relative;
-      background:rgba(255,255,255,.95);
+      background:rgba(255,255,255,.96);
       padding:13px 13px 22px;
       border:1px solid #eee5dc;
       box-shadow:0 10px 30px rgba(45,30,35,.045);
@@ -227,7 +228,7 @@
     .art-caption small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.05em;margin-top:4px}
 
     /* 背景3：STORIESセクション（landscape.jpeg） */
-    .band{position:relative;background:rgba(239,229,216,.88);max-width:none;overflow:hidden}
+    .band{position:relative;isolation:isolate;background:rgba(239,229,216,.76);max-width:none;overflow:hidden}
     #novel-wrap::before{
       content:"";
       position:absolute;
@@ -235,7 +236,7 @@
       z-index:0;
       pointer-events:none;
       background:url('./landscape.jpeg') center/cover no-repeat;
-      opacity:.14;
+      opacity:.28;
     }
     .band section{max-width:1080px;position:relative;z-index:1}
 
@@ -249,7 +250,7 @@
     }
     .story-card{
       width:240px;
-      background:rgba(255,253,248,.94);
+      background:rgba(255,253,248,.96);
       border:1px solid #e6dccb;
       border-radius:8px;
       padding:16px 14px 18px;
@@ -266,8 +267,9 @@
     /* 背景4：EXHIBITIONSセクション（still_life.jpeg） */
     #exhibition-wrap{
       position:relative;
+      isolation:isolate;
       max-width:none;
-      background:rgba(251,248,243,.9);
+      background:rgba(251,248,243,.78);
       overflow:hidden;
     }
     #exhibition-wrap::before{
@@ -277,7 +279,7 @@
       z-index:0;
       pointer-events:none;
       background:url('./still_life.jpeg') center/cover no-repeat;
-      opacity:.12;
+      opacity:.26;
     }
     #exhibition{position:relative;z-index:1}
 
@@ -293,7 +295,7 @@
     #shop a[href*="mercari"]:hover{transform:scale(1.03);opacity:.9}
 
     #exhibition table td{padding:12px;border-bottom:1px solid #ddd;vertical-align:top}
-    #exhibition table tr:hover{background-color:rgba(248,241,235,.88)}
+    #exhibition table tr:hover{background-color:rgba(248,241,235,.92)}
 
     .email-safe{
       display:inline-block;
@@ -321,8 +323,9 @@
     @keyframes orbit{to{transform:rotate(360deg)}}
 
     @media(max-width:800px){
-      body::before{opacity:.07}
-      #art::before,#novel-wrap::before,#exhibition-wrap::before{opacity:.08}
+      body::before{opacity:.15}
+      #art::before,#novel-wrap::before{opacity:.18}
+      #exhibition-wrap::before{opacity:.16}
       header{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0 10px}
       .brand{padding:0 5%}
       nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:10px;padding:2px 5% 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;mask-image:linear-gradient(to right,#000 0,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0,#000 92%,transparent 100%)}
@@ -375,7 +378,7 @@
       <div class="hero-controls" aria-label="スライドショー操作">
         <button type="button" class="hero-toggle" id="hero-toggle" aria-pressed="false" aria-label="スライドショーを一時停止">一時停止</button>
         <div class="hero-dots" id="hero-dots" role="tablist" aria-label="作品選択"></div>
-        <span class="hero-counter" id="hero-counter" aria-live="polite">1 / 16</span>
+        <span class="hero-counter" id="hero-counter" aria-live="polite">1 / 17</span>
       </div>
     </div>
   </div>
@@ -488,7 +491,7 @@
       <div class="section-title"><h2>EXHIBITIONS</h2><p>展示会・活動情報</p></div>
       <div class="intro" style="max-width:900px;margin:30px auto;">
         <h3 style="text-align:center;color:#722f42;margin-bottom:25px;">略歴・展覧会歴・受賞歴</h3>
-        <table style="width:100%;border-collapse:collapse;line-height:1.8;text-align:left;background:rgba(255,253,248,.82);">
+        <table style="width:100%;border-collapse:collapse;line-height:1.8;text-align:left;background:rgba(255,253,248,.88);">
           <tr><th style="width:115px;padding:12px;border-bottom:2px solid #aaa;">年月</th><th style="padding:12px;border-bottom:2px solid #aaa;">略歴・活動実績</th></tr>
           <tr><td>1999年</td><td>名古屋市立工芸高等学校 デザイン科卒業</td></tr>
           <tr><td>2021年</td><td>第40回日現記念展併催 第3回新人発掘プログラム 入選（大阪市立美術館展示）</td></tr>
@@ -562,24 +565,25 @@ const wideArtworkFiles = [
   "itigo.png"
 ];
 
-// ARTWORKS 全16点（作品名・サイズ・画材）
+// ARTWORKS 全17点（作品名・サイズ・画材）
 const artworkItems = [
-  { file: "akabara.jpg",        title: "赤薔薇",             meta: "B5 ／ 箔・アクリル絵の具" },
-  { file: "aobara.jpg",         title: "青薔薇",             meta: "SMサイズ ／ アクリル絵の具" },
-  { file: "yakei huji.jpg",     title: "夜景の富士山",       meta: "A4 ／ アクリル絵の具" },
-  { file: "hanabi.png",         title: "花火",               meta: "A4 ／ アクリル絵の具" },
-  { file: "pegasus.jpg",        title: "夕焼けのペガサス",   meta: "A4 ／ アクリル絵の具" },
-  { file: "fullmoon cat.jpg",   title: "満月の猫",           meta: "ポストカードサイズ ／ アクリル絵の具" },
-  { file: "sunset cat.jpg",     title: "夕暮れの猫",         meta: "ポストカードサイズ ／ アクリル絵の具" },
-  { file: "snow white.jpg",     title: "snow white",         meta: "A4 ／ アクリル絵の具" },
-  { file: "sreepin beauty.jpg", title: "sreeping beauty",    meta: "A4 ／ アクリル絵の具" },
-  { file: "onono komati.jpg",   title: "小野小町",           meta: "A4 ／ アクリル絵の具" },
-  { file: "sunset bijin.jpg",   title: "夕暮れの美女",       meta: "A4 ／ アクリル絵の具" },
-  { file: "lavender bijyo.jpg", title: "ラベンダー畑の美女", meta: "A4 ／ アクリル絵の具" },
-  { file: "blue bird.jpg",      title: "青い鳥と美女",       meta: "A4 ／ アクリル絵の具" },
-  { file: "sakura bijyo.jpg",   title: "紅葉と美女",         meta: "A4 ／ アクリル絵の具" },
-  { file: "kaede bijin.jpg",    title: "七色に燃えるコスモス", meta: "A4 ／ アクリル絵の具" },
-  { file: "blue_bird.png",      title: "青い鳥と美女",       meta: "A4 ／ アクリル絵の具" }
+  { file: "akabara.jpg",        title: "赤薔薇",               meta: "B5 ／ 箔・アクリル絵の具" },
+  { file: "aobara.jpg",         title: "青薔薇",               meta: "SMサイズ ／ 箔・アクリル絵の具" },
+  { file: "yakei huji.jpg",     title: "夜景の富士山",         meta: "A4 ／ アクリル絵の具" },
+  { file: "hanabi.png",         title: "花火",                 meta: "A4 ／ アクリル絵の具" },
+  { file: "pegasus.jpg",        title: "夕焼けのペガサス",     meta: "A4 ／ アクリル絵の具" },
+  { file: "fullmoon cat.jpg",   title: "満月の猫",             meta: "ポストカードサイズ ／ アクリル絵の具" },
+  { file: "sunset cat.jpg",     title: "夕暮れの猫",           meta: "ポストカードサイズ ／ アクリル絵の具" },
+  { file: "snow white.jpg",     title: "snow white",           meta: "A4 ／ アクリル絵の具" },
+  { file: "sreepin beauty.jpg", title: "sreeping beauty",      meta: "A4 ／ アクリル絵の具" },
+  { file: "onono komati.jpg",   title: "小野小町",             meta: "A4 ／ アクリル絵の具" },
+  { file: "sunset bijin.jpg",   title: "夕暮れの美女",         meta: "A4 ／ アクリル絵の具" },
+  { file: "lavender bijyo.jpg", title: "ラベンダー畑の美女",   meta: "A4 ／ アクリル絵の具" },
+  { file: "blue bird.jpg",      title: "青い鳥と美女",         meta: "A4 ／ アクリル絵の具" },
+  { file: "sakura bijyo.jpg",   title: "桜の美女",           meta: "A4 ／ アクリル絵の具" },
+  { file: "kaede bijin.jpg",    title: "紅葉の美女", meta: "A4 ／ アクリル絵の具" },
+  { file: "blue_bird.png",      title: "青い鳥",               meta: "A4 ／ アクリル絵の具" },
+  { file: "kosumosu.png",       title: "七色に燃えるコスモス", meta: "A4 ／ アクリル絵の具" }
 ];
 
 const imagePath = name => './' + encodeURI(name);
@@ -647,7 +651,7 @@ function updateHeroToggleLabel() {
 
 if (heroTrack && artworkItems.length) {
   const slideItems = artworkItems.length > 1 ? [...artworkItems, artworkItems[0]] : artworkItems;
-  slideItems.forEach((itemData, index) => {
+  slideItems.forEach((itemData) => {
     const item = document.createElement('div');
     item.className = 'hero-slide-item';
     const img = document.createElement('img');
