@@ -94,13 +94,13 @@
     .hero-inner{position:relative;z-index:2;max-width:620px}
     .hero-stagger{
       opacity:0;
-      transform:translateY(48px);
-      animation:heroFadeUp .9s cubic-bezier(.16,1,.3,1) forwards;
+      transform:translateY(52px);
+      animation:heroFadeUp 1.25s cubic-bezier(.16,1,.3,1) forwards;
     }
-    .hero-stagger:nth-child(2){animation-delay:.12s}
-    .hero-stagger:nth-child(3){animation-delay:.24s}
-    .hero-stagger:nth-child(4){animation-delay:.36s}
-    .hero-stagger:nth-child(5){animation-delay:.48s}
+    .hero-stagger:nth-child(2){animation-delay:.18s}
+    .hero-stagger:nth-child(3){animation-delay:.36s}
+    .hero-stagger:nth-child(4){animation-delay:.54s}
+    .hero-stagger:nth-child(5){animation-delay:.72s}
     .eyebrow{color:var(--wine);letter-spacing:.35em;font-size:12px}
     h1{font-size:clamp(34px,6vw,58px);font-weight:normal;line-height:1.65;letter-spacing:.12em;margin:15px 0}
     .hero p{max-width:560px}
@@ -131,7 +131,7 @@
     .button:hover{transform:scale(1.04);opacity:.88;box-shadow:0 10px 22px rgba(48,37,31,.2)}
 
     /* 右から左へスライドするヒーロー作品枠 */
-    .hero-stage{position:relative;z-index:2;width:min(42%,450px);animation:artReveal 1.05s cubic-bezier(.16,1,.3,1) both}
+    .hero-stage{position:relative;z-index:2;width:min(42%,450px);animation:artReveal 1.35s cubic-bezier(.16,1,.3,1) both}
     .hero-art{position:relative;width:100%;height:430px;overflow:hidden;border-radius:10px;background:rgba(255,253,248,.82);border:1px solid #e8dfd2;box-shadow:0 20px 36px rgba(50,30,35,.16)}
     .hero-track{display:flex;height:100%;transition:transform .6s cubic-bezier(.22,.75,.2,1);will-change:transform}
     .hero-slide-item{flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -217,9 +217,9 @@
       border:1px solid #eee5dc;
       box-shadow:0 10px 30px rgba(45,30,35,.045);
       overflow:hidden;
-      transform:translateY(44px);
+      transform:translateY(52px);
       opacity:0;
-      transition:transform .75s cubic-bezier(.16,1,.3,1),opacity .75s cubic-bezier(.16,1,.3,1),box-shadow .45s;
+      transition:transform 1.15s cubic-bezier(.16,1,.3,1),opacity 1.05s cubic-bezier(.16,1,.3,1),box-shadow .45s;
       will-change:transform,opacity;
     }
     .art-tile.visible{transform:translateY(0);opacity:1}
@@ -288,11 +288,11 @@
     }
     #exhibition{position:relative;z-index:1}
 
-    /* スクロールで下からせり上がる演出 */
+    /* スクロールで下からゆったりせり上がる演出 */
     .reveal{
       opacity:0;
-      transform:translateY(56px);
-      transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);
+      transform:translateY(64px);
+      transition:opacity 1.15s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
       will-change:transform,opacity;
     }
     .reveal.visible{opacity:1;transform:translateY(0)}
@@ -328,8 +328,8 @@
     .lightbox-caption{margin-top:14px;color:#f8f0e5;font-size:14px;letter-spacing:.08em;text-align:center}
     .lightbox-close{position:absolute;top:22px;right:28px;color:#fff;background:none;border:0;font-size:34px;cursor:pointer}
 
-    @keyframes heroFadeUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes artReveal{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes heroFadeUp{from{opacity:0;transform:translateY(52px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes artReveal{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes orbit{to{transform:rotate(360deg)}}
 
     @media(max-width:800px){
@@ -779,7 +779,7 @@ document.getElementById('lightbox-close')?.addEventListener('click', closeLightb
 lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-// 下からせり上がるフェードアップ演出（同時出現を少しずらす）
+// 下からゆったりせり上がるフェードアップ演出（LINKSアイコン群は除外しホバーを維持）
 const revealTargets = document.querySelectorAll('main section .section-title, .news-item, #about .intro, #shop .intro, .story-card, #exhibition .intro, #links > p, #contact .intro, .wide-tile');
 revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -791,23 +791,31 @@ if ('IntersectionObserver' in window) {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        const delay = Math.min(revealBatch * 70, 280);
+        const delay = Math.min(revealBatch * 120, 480);
         el.style.transitionDelay = `${delay}ms`;
         el.classList.add('visible');
         revealBatch++;
         clearTimeout(revealResetTimer);
-        revealResetTimer = setTimeout(() => { revealBatch = 0; }, 350);
+        revealResetTimer = setTimeout(() => { revealBatch = 0; }, 500);
         observer.unobserve(el);
       }
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
   revealTargets.forEach(el => observer.observe(el));
 
+  let artBatch = 0;
+  let artResetTimer = null;
   const artObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        artObserver.unobserve(entry.target);
+        const tile = entry.target;
+        const delay = Math.min(artBatch * 90, 360);
+        tile.style.transitionDelay = `${delay}ms`;
+        tile.classList.add('visible');
+        artBatch++;
+        clearTimeout(artResetTimer);
+        artResetTimer = setTimeout(() => { artBatch = 0; }, 450);
+        artObserver.unobserve(tile);
       }
     });
   }, { threshold: 0.01, rootMargin: '120px 0px' });
