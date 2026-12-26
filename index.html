@@ -94,8 +94,8 @@
     .hero-inner{position:relative;z-index:2;max-width:620px}
     .hero-stagger{
       opacity:0;
-      transform:translateY(52px);
-      animation:heroFadeUp 1.25s cubic-bezier(.16,1,.3,1) forwards;
+      transform:translateY(85px);
+      animation:heroFadeUp 1.8s cubic-bezier(.16,1,.3,1) forwards;
     }
     .hero-stagger:nth-child(2){animation-delay:.18s}
     .hero-stagger:nth-child(3){animation-delay:.36s}
@@ -217,9 +217,9 @@
       border:1px solid #eee5dc;
       box-shadow:0 10px 30px rgba(45,30,35,.045);
       overflow:hidden;
-      transform:translateY(52px);
+      transform:translateY(85px);
       opacity:0;
-      transition:transform 1.15s cubic-bezier(.16,1,.3,1),opacity 1.05s cubic-bezier(.16,1,.3,1),box-shadow .45s;
+      transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.8s cubic-bezier(.16,1,.3,1),box-shadow .45s;
       will-change:transform,opacity;
     }
     .art-tile.visible{transform:translateY(0);opacity:1}
@@ -291,8 +291,8 @@
     /* スクロールで下からゆったりせり上がる演出 */
     .reveal{
       opacity:0;
-      transform:translateY(64px);
-      transition:opacity 1.15s cubic-bezier(.16,1,.3,1),transform 1.3s cubic-bezier(.16,1,.3,1);
+      transform:translateY(85px);
+      transition:opacity 1.8s cubic-bezier(.16,1,.3,1),transform 1.8s cubic-bezier(.16,1,.3,1);
       will-change:transform,opacity;
     }
     .reveal.visible{opacity:1;transform:translateY(0)}
@@ -328,7 +328,7 @@
     .lightbox-caption{margin-top:14px;color:#f8f0e5;font-size:14px;letter-spacing:.08em;text-align:center}
     .lightbox-close{position:absolute;top:22px;right:28px;color:#fff;background:none;border:0;font-size:34px;cursor:pointer}
 
-    @keyframes heroFadeUp{from{opacity:0;transform:translateY(52px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes heroFadeUp{from{opacity:0;transform:translateY(85px)}to{opacity:1;transform:translateY(0)}}
     @keyframes artReveal{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes orbit{to{transform:rotate(360deg)}}
 
@@ -843,3 +843,4 @@ window.addEventListener('load', () => {
 </script>
 </body>
 </html>
+
