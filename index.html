@@ -751,23 +751,31 @@ function openLightbox(src, captionText) {
   document.body.style.overflow = 'hidden';
 }
 
+const wideTitles = [
+  '桜と富士山 B5 アクリル絵の具',
+  '赤富士 ポストカードサイズ アクリル絵の具',
+  '南国の夕焼けとヨット F4 油絵',
+  '苺 ポストカードサイズ アクリル絵の具'
+];
+
 const wideGallery = document.getElementById('wide-gallery');
 if (wideGallery) {
   wideArtworkFiles.forEach((file, index) => {
+    const title = wideTitles[index] || `作品 ${index + 1}`;
     const tile = document.createElement('article');
     tile.className = 'wide-tile';
     const button = document.createElement('button');
     button.type = 'button';
-    button.setAttribute('aria-label', `横長作品${index + 1}を拡大`);
+    button.setAttribute('aria-label', `${title}を拡大`);
     const img = document.createElement('img');
     img.src = imagePath(file);
-    img.alt = `辻野幸枝 横長絵画作品 ${index + 1}`;
+    img.alt = title;
     img.onerror = () => { tile.remove(); };
     button.appendChild(img);
-    button.addEventListener('click', () => openLightbox(imagePath(file), `FEATURED ${String(index + 1).padStart(2, '0')} ／ YUKIE TSUJINO`));
+    button.addEventListener('click', () => openLightbox(imagePath(file), `${title} ／ YUKIE TSUJINO`));
     const caption = document.createElement('div');
     caption.className = 'art-caption';
-    caption.innerHTML = `<span class="art-num">FEATURED ${String(index + 1).padStart(2, '0')}</span><small>YUKIE TSUJINO</small>`;
+    caption.innerHTML = `<span class="art-num">${title}</span><small>YUKIE TSUJINO</small>`;
     tile.append(button, caption);
     wideGallery.appendChild(tile);
   });
