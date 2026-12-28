@@ -772,10 +772,12 @@ if (wideGallery) {
     img.alt = title;
     img.onerror = () => { tile.remove(); };
     button.appendChild(img);
-    button.addEventListener('click', () => openLightbox(imagePath(file), `${title} ／ YUKIE TSUJINO`));
+    
+button.addEventListener('click', () => openLightbox(imagePath(file), title));
     const caption = document.createElement('div');
     caption.className = 'art-caption';
-    caption.innerHTML = `<span class="art-num">${title}</span><small>YUKIE TSUJINO</small>`;
+    caption.innerHTML = `<span class="art-num" style="font-size:16px;font-weight:bold;">${title}</span>`;
+
     tile.append(button, caption);
     wideGallery.appendChild(tile);
   });
